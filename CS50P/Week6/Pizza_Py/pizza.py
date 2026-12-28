@@ -17,7 +17,7 @@ try:
         list = file.readlines()
         headers = list[0].split(",")
 
-    x = tabulate(sys.argv[1], headers = [headers[0],headers[1],header[2]], tablefmt = "grid")
+    x = tabulate(sys.argv[1], headers = [headers[0],headers[1],headers[2]], tablefmt = "grid")
     print(x)
 
 except FileNotFoundError:
