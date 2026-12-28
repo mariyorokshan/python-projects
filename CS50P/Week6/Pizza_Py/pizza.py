@@ -10,10 +10,14 @@ if len(sys.argv) > 2:
 if not sys.argv[1].endswith(".csv"):
     sys.exit("Not a CSV file")
 
+list = []
+headers = []
 try:
     with open(sys.argv[1]) as file:
-        
-    x = tabulate(sys.argv[1], headers = [], tablefmt = "grid")
+        list = file.readlines()
+        headers = list[0].split(",")
+
+    x = tabulate(sys.argv[1], headers = [headers[0],headers[1],header[2]], tablefmt = "grid")
     print(x)
 
 except FileNotFoundError:
