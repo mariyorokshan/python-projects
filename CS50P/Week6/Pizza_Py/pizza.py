@@ -10,3 +10,8 @@ if len(sys.argv) > 2:
 if not sys.argv[1].endswith(".csv"):
     sys.exit("Not a CSV file")
 
+try:
+    x = tabulate(table, headers, tablefmt = "grid")
+    print(x)
+
+except:
