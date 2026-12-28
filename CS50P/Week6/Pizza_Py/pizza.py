@@ -11,7 +11,8 @@ if not sys.argv[1].endswith(".csv"):
     sys.exit("Not a CSV file")
 
 try:
-    
+    with open(sys.argv[1]) as file:
+        
     x = tabulate(sys.argv[1], headers = [], tablefmt = "grid")
     print(x)
 
