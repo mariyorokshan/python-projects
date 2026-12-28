@@ -1,15 +1,13 @@
-insertedCoin = 0
 amountDue = 50
+insertedCoin = 0
 
 while insertedCoin < 50:
-    print("Amount Due: " + str(amountDue))
+    print("Amount Due:", amountDue)
     insertCoin = int(input("Insert Coin: "))
-    if insertCoin == 25 or insertCoin == 10 or insertCoin == 5:
+
+    if insertCoin in [25,10,5]:
         insertedCoin += insertCoin
         amountDue -= insertCoin
-    else:
-        continue
 
-
-changedOwed = insertedCoin - 50
-print("Change Owed: " + str(changedOwed))
+changeOwed = insertedCoin - 50
+print("Change Owed:", changeOwed)
