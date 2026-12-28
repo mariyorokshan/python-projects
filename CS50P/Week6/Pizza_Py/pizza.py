@@ -1,0 +1,10 @@
+import tabulate
+import sys
+
+if len(sys.argv) == 1:
+    sys.exit("Too few command-line arguemnts")
+
+if len(sys.argv) > 2:
+    sys.exit("Too many command-line arguemnts")
+
+
