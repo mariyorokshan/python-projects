@@ -14,4 +14,5 @@ try:
     x = tabulate(table, headers, tablefmt = "grid")
     print(x)
 
-except:
+except FileNotFoundError:
+    sys.exit("File not found")
