@@ -3,98 +3,45 @@ import re
 def main():
     print(convert(input("Hours: ")))
 
+
 def convert(s):
 
-    time = re.match(r"([\d]):?([\d{1,2}])? ([AM | PM]) to ([\d]):?([\d{1,2}])? ([AM | PM])", s)
-    numbers = []
+    time  = re.fullmatch(r"(\d{1,2})(?::(\d{2}))? (AM|PM) to (\d{1,2})(?::(\d{2}))? (AM|PM)", s)
 
-    if len(time.groups()) == 6:
+    if time is None:
+        raise ValueError("Invalid")
 
-        for i in time.groups():
-            if i.isdigit():
-                i = int(i)
-            numbers.append(i)
+    time = list(time.groups())
 
-        if numbers[0] > 12 or numbers[3] > 12:
-            raise ValueError ("Invalid")
+    for i in range(len(time)):
+        if time[i] is not None and time[i].isdigit():
+            time[i] = int(time[i])
 
-        if numbers[1] > 59 or numbers[4] > 59:
-            raise ValueError ("Invalid")
+    if time[1] is None:
+        time[1] = 0
 
-        if numbers[2] == "PM":
-            if not numbers[0] == 12:
-                numbers[0] += 12
+    if time[4] is None:
+        time[4] = 0
 
-        if numbers[5] == "PM":
-            if not numbers[3] == 12:
-                numbers[3] += 12
+    if not (0 <= time[0] <= 12 and 0 <= time[3] <= 12):
+        raise ValueError("Invalid")
 
-        return f"{numbers[0]}:{numbers[1]} to {numbers[3]}:{numbers[4]}"
+    if not (0 <= time[1] <= 59 and 0 <= time[4] <= 59):
+        raise ValueError("Invalid")
 
+    if time[2] == "PM" and time[0] != 12:
+        time[0] += 12
 
-    if len(time.groups()) == 4:
+    elif time[2] == "AM" and time[0] == 12:
+            time[0] = 0
 
-        for i in time.groups():
-            if i.isdigit():
-                i = int(i)
-            numbers.append(i)
+    if time[5] == "PM" and time[3] != 12:
+        time[3] += 12
 
-        if numbers[0] > 12 or numbers[3] > 12:
-            raise ValueError ("Invalid")
+    elif time[5] == "AM" and time[3] == 12:
+        time[3] = 0
 
-        if numbers[1] == "PM":
-            if not numbers[0] == 12:
-                numbers[0] += 12
-
-        if numbers[3] == "PM":
-            if not numbers[2] == 12:
-                numbers[2] += 12
-
-        return f"{numbers[0]}:{numbers[1]} to {numbers[3]}:{numbers[4]}"
-
-
-    if len(time.groups()) == 5:
-
-        for i in time.groups():
-            if i.isdigit():
-                i = int(i)
-            numbers.append(i)
-
-        if numbers[1].isdigit():
-
-            if numbers[0] > 12 or numbers[3] > 12:
-                raise ValueError ("Invalid")
-
-            if numbers[1] > 59 :
-                raise ValueError ("Invalid")
-
-            if numbers[2] == "PM":
-                if not numbers[0] == 12:
-                    numbers[0] += 12
-
-            if numbers[4] == "PM":
-                if not numbers[3] == 12:
-                    numbers[3] += 12
-
-            return f"{numbers[0]}:{numbers[1]} to {numbers[3]}:00"
-
-        elif numbers[1].isalpha():
-
-            if numbers[0] > 12 or numbers[2] > 12:
-                raise ValueError ("Invalid")
-
-            if numbers[4] > 59 :
-                raise ValueError ("Invalid")
-
-            if numbers[1] == "PM":
-                if not numbers[0] == 12:
-                    numbers[0] += 12
-
-            if numbers[4] == "PM":
-                if not numbers[2] == 12:
-                    numbers[2] += 12
-
-            return f"{numbers[0]}:00 to {numbers[3]}:{numbers[4]}"
+    return f"{time[0]:02}:{time[1]:02} to {time[3]:02}:{time[4]:02}"
 
 
 if __name__ == "__main__":
