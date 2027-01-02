@@ -30,7 +30,7 @@ class Jar:
         if size < 0:
             raise ValueError ("Not enough cookies")
         else:
-            self.size = size
+            self._size = size
 
     @property
     def capacity(self):
