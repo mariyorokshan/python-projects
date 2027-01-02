@@ -13,16 +13,28 @@ class Jar:
         return amount
 
     def deposit(self, n):
-        
+        size = self.size()
+        capacity = self.capacity()
+        n = n + size
 
+        if n > capacity:
+            raise ValueError ("Capacity exceeded")
+        else:
+            self.capacity = n
 
     def withdraw(self, n):
-        ...
+        size = self.size()
+        n = size - n
+
+        if n < 0:
+            raise ValueError ("Not enough cookies")
+        else:
+            n = self.size
 
     @property
     def capacity(self):
-        ...
+        return self._capacity
 
     @property
     def size(self):
-        ...
+        return self._size
