@@ -24,7 +24,7 @@ class Jar:
             self.size = n
 
     def withdraw(self, n):
-        size = self.size()
+        size = self.size
         n = size - n
 
         if n < 0:
