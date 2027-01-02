@@ -21,7 +21,8 @@ def test_str():
 
 
 def test_deposit():
-    ...
+    jar = Jar(10)
+    assert jar.deposit(5)
 
 
 def test_withdraw():
