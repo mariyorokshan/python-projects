@@ -26,14 +26,15 @@ def test_deposit():
     assert jar.size == 5
 
     jar.deposit(3)
-    assert jar.size == 3
+    assert jar.size == 8
 
     with pytest.raises(ValueError):
         jar.deposit(10)
 
 
 def test_withdraw():
-    jar = jar(10)
+    jar = Jar(10)
+    jar.size = 10
     jar.withdraw(3)
     assert jar.size == 7
 
