@@ -1,8 +1,11 @@
 from jar import Jar
+import pytest
 
 
 def test_init():
-    with pytest.raises()
+    with pytest.raises(ValueError):
+        conversion()
+
 
 
 def test_str():
