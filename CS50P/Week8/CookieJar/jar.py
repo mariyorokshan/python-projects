@@ -9,7 +9,7 @@ class Jar:
         amount = ""
         n = self.size
         for i in range(n):
-            amount.append("🍪")
+            amount += "🍪"
 
         return amount
 
@@ -21,16 +21,16 @@ class Jar:
         if n > capacity:
             raise ValueError ("Capacity exceeded")
         else:
-            self.size = n
+            self._size = n
 
     def withdraw(self, n):
         size = self.size
-        n = size - n
+        size = size - n
 
-        if n < 0:
+        if size < 0:
             raise ValueError ("Not enough cookies")
         else:
-            n = self.size
+            self.size = size
 
     @property
     def capacity(self):
