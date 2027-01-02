@@ -4,7 +4,7 @@ import pytest
 
 def test_init():
     with pytest.raises(ValueError):
-        conversion(-5)
+        jar = Jar(-5)
     assert Jar(5) == None
 
 
