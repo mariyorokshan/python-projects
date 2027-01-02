@@ -22,8 +22,24 @@ def test_str():
 
 def test_deposit():
     jar = Jar(10)
-    assert jar.deposit(5)
+    jar.deposit(5)
+    assert jar.size == 5
+
+    jar.deposit(3)
+    assert jar.size == 3
+
+    with pytest.raises(ValueError):
+        jar.deposit(10)
 
 
 def test_withdraw():
-    ...
+    jar = jar(10)
+    jar.withdraw(3)
+    assert jar.size == 7
+
+    with pytest.raises(ValueError):
+        jar.withdraw(-5)
+
+    with pytest.raises(ValueError):
+        jar.withdraw(10)
+
