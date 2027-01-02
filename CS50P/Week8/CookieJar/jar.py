@@ -14,14 +14,14 @@ class Jar:
         return amount
 
     def deposit(self, n):
-        size = self.size()
-        capacity = self.capacity()
+        size = self.size
+        capacity = self.capacity
         n = n + size
 
         if n > capacity:
             raise ValueError ("Capacity exceeded")
         else:
-            self.capacity = n
+            self.size = n
 
     def withdraw(self, n):
         size = self.size()
