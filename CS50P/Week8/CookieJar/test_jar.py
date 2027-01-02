@@ -2,7 +2,7 @@ from jar import Jar
 
 
 def test_init():
-    ...
+    with pytest.raises()
 
 
 def test_str():
