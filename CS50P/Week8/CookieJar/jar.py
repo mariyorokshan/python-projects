@@ -18,7 +18,7 @@ class Jar:
         capacity = self.capacity
         n = n + size
 
-        if n > capacity:
+        if n > capacity or n < 0:
             raise ValueError ("Capacity exceeded")
         else:
             self._size = n
@@ -27,7 +27,7 @@ class Jar:
         size = self.size
         size = size - n
 
-        if size < 0:
+        if size < 0 or n < 0:
             raise ValueError ("Not enough cookies")
         else:
             self._size = size
