@@ -5,7 +5,10 @@ import pytest
 def test_init():
     with pytest.raises(ValueError):
         jar = Jar(-5)
-    assert Jar(5) == None
+
+    jar = Jar(5)
+    assert jar.capacity == 5
+    assert jar.size == 0
 
 
 def test_str():
