@@ -4,8 +4,8 @@ import pytest
 
 def test_init():
     with pytest.raises(ValueError):
-        conversion()
-
+        conversion(-5)
+    assert Jar(5) == None
 
 
 def test_str():
