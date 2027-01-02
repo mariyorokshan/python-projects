@@ -34,7 +34,7 @@ def test_deposit():
 
 def test_withdraw():
     jar = Jar(10)
-    jar.deposit = 10
+    jar.deposit(10)
     jar.withdraw(3)
     assert jar.size == 7
 
